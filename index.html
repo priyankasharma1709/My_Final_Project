@@ -1,0 +1,107 @@
+<!-- Login Page HTML -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Message Hut - Connect Instantly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-comments"></i>
+            <span>24/7 Message Hut</span>
+        </div>
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="pages/about.html">About</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+            <li><a href="user/profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+        <!-- Search bar removed from index.html, only present in profile.html -->
+    </nav>
+
+    <div class="login-page-container">
+        <div class="login-content">
+            <div class="login-left">
+                <div class="brand-section">
+                    <div class="logo-container">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h1>24/7 Message Hut</h1>
+                    <p class="tagline">Connect, Chat, and Share - Anytime, Anywhere</p>
+                </div>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant Messaging</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Connect with Friends</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure & Private</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-globe"></i>
+                        <span>Available 24/7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-right">
+    <div class="login-container">
+                    <div class="login-header">
+                        <h2>Welcome Back!</h2>
+                        <p class="login-subtitle">Sign in to continue to your account</p>
+                    </div>
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+            <input type="text" id="username" placeholder="Username" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="Password" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="login-btn">
+                                <span>Sign In</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <div class="divider">
+                                <span>or</span>
+                            </div>
+                            <a href="auth/create-account.html" class="create-account-btn">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Create New Account</span>
+                            </a>
+                        </div>
+                        <div class="form-message">
+            <p id="loginMessage"></p>
+                        </div>
+        </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Search results and bar removed from index.html -->
+    <!-- About section moved to about.html -->
+    <script src="script.js"></script>
+    <script>
+    // My Profile navigation login check
+    document.getElementById('myProfileNav').addEventListener('click', function(e) {
+        if (!localStorage.getItem('isLoggedIn')) {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1132 @@
+<!-- Friend Profile View | 24/7 Message Hut -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friend Profile | 24/7 Message Hut</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Modern Enhanced Styling for Friend Profile */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .profile-cover {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: visible;
+            animation: cover-slide-down 1s ease-out;
+        }
+
+        @keyframes cover-slide-down {
+            0% { 
+                opacity: 0; 
+                transform: translateY(-50px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .profile-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            position: absolute;
+            left: 40px;
+            bottom: -70px;
+            transform: none;
+            background: #e3eafc url('https://ui-avatars.com/api/?name=User&background=667eea&color=fff&size=140') center/cover no-repeat;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic-static {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 8px solid #fff;
+            background: #e3eafc url('https://ui-avatars.com/api/?name=User&background=667eea&color=fff&size=180') center/cover no-repeat;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+            position: absolute;
+            left: 50%;
+            bottom: -90px;
+            transform: translateX(-50%);
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            animation: profile-pic-bounce 1.2s ease-out 0.3s both;
+        }
+
+        @keyframes profile-pic-bounce {
+            0% { 
+                opacity: 0; 
+                transform: translateX(-50%) scale(0.3) translateY(100px); 
+            }
+            60% { 
+                opacity: 1; 
+                transform: translateX(-50%) scale(1.1) translateY(-10px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(-50%) scale(1) translateY(0); 
+            }
+        }
+
+        .profile-pic-static:hover {
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 20px 60px rgba(102,126,234,0.4);
+        }
+
+        .profile-main {
+            max-width: 900px;
+            margin: 140px auto 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            padding: 70px 50px 50px 50px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: profile-main-slide-up 1s ease-out 0.5s both;
+        }
+
+        @keyframes profile-main-slide-up {
+            0% { 
+                opacity: 0; 
+                transform: translateY(80px) scale(0.95); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .profile-header-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-info-block { 
+            flex: 1; 
+        }
+
+        .profile-name { 
+            font-size: 2.8rem; 
+            font-weight: 800; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0 10px 0;
+            text-shadow: 0 4px 15px rgba(102,126,234,0.3);
+            animation: name-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes name-glow {
+            0% { filter: drop-shadow(0 0 10px rgba(102,126,234,0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(102,126,234,0.6)); }
+        }
+
+        .profile-username { 
+            color: #888; 
+            font-size: 1.3rem; 
+            margin-bottom: 30px;
+            font-weight: 500;
+            background: rgba(102,126,234,0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .profile-details { 
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .profile-details span { 
+            color: #333; 
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.8);
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            animation: detail-fade-in 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .profile-details span:nth-child(1) { animation-delay: 0.1s; }
+        .profile-details span:nth-child(2) { animation-delay: 0.2s; }
+        .profile-details span:nth-child(3) { animation-delay: 0.3s; }
+        .profile-details span:nth-child(4) { animation-delay: 0.4s; }
+        .profile-details span:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes detail-fade-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-details span:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.15);
+            border-left-color: #764ba2;
+        }
+
+        .profile-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            margin: 10px 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(102,126,234,0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .profile-action-btn:hover::before {
+            left: 100%;
+        }
+
+        .profile-action-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .profile-action-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .profile-action-btn.view-btn { 
+            background: linear-gradient(135deg, #10b981 0%, #065f46 100%);
+            box-shadow: 0 8px 25px rgba(16,185,129,0.3);
+        }
+
+        .profile-action-btn.view-btn:hover { 
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 15px 40px rgba(16,185,129,0.4);
+        }
+
+        .profile-action-btn.remove-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 8px 25px rgba(239,68,68,0.3);
+        }
+
+        .profile-action-btn.remove-btn:hover {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            box-shadow: 0 15px 40px rgba(239,68,68,0.4);
+        }
+
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; 
+            top: 0; 
+            width: 100vw; 
+            height: 100vh;
+            background: rgba(0,0,0,0.8); 
+            align-items: center; 
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active { 
+            display: flex; 
+            animation: modal-fade-in 0.3s ease-out;
+        }
+
+        @keyframes modal-fade-in {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.95); 
+            border-radius: 20px; 
+            padding: 30px; 
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            max-width: 90vw; 
+            max-height: 80vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: modal-content-scale 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        @keyframes modal-content-scale {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.7) translateY(50px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) translateY(0); 
+            }
+        }
+
+        .modal-content img { 
+            max-width: 70vw; 
+            max-height: 60vh; 
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .close-modal-btn {
+            margin-top: 20px; 
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); 
+            color: #fff; 
+            border: none; 
+            border-radius: 25px; 
+            padding: 12px 30px; 
+            font-size: 1.1rem; 
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(239,68,68,0.3);
+        }
+
+        .close-modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(239,68,68,0.4);
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        /* Friends Section Styling */
+        .friend-list-section {
+            margin: 40px 0 0 0;
+            animation: friends-section-fade-in 1s ease-out 0.8s both;
+        }
+
+        @keyframes friends-section-fade-in {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .friend-list-section > div:first-child {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .friend-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .friend-card-mini {
+            background: rgba(255,255,255,0.9);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(102,126,234,0.1);
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(102,126,234,0.1);
+            animation: friend-card-fade-in 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .friend-card-mini:nth-child(1) { animation-delay: 0.2s; }
+        .friend-card-mini:nth-child(2) { animation-delay: 0.3s; }
+        .friend-card-mini:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes friend-card-fade-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .friend-card-mini:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(102,126,234,0.2);
+            border-color: #667eea;
+        }
+
+        .friend-card-mini img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.2);
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .friend-card-mini img:hover {
+            transform: scale(1.1);
+            border-color: #764ba2;
+        }
+
+        .friend-card-mini a {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .friend-card-mini a:hover {
+            color: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .send-friend-btn {
+            background: linear-gradient(135deg, #10b981 0%, #065f46 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16,185,129,0.2);
+        }
+
+        .send-friend-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16,185,129,0.3);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .send-friend-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-main { 
+                max-width: 95vw; 
+                padding: 70px 20px 30px 20px; 
+                margin: 100px auto 0 auto;
+            }
+
+            .profile-pic-static { 
+                width: 120px; 
+                height: 120px; 
+                bottom: -60px; 
+            }
+
+            .profile-cover { 
+                height: 200px; 
+            }
+
+            .profile-name {
+                font-size: 2.2rem;
+            }
+
+            .profile-details {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .profile-action-btn {
+                margin: 8px 4px;
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+
+            .friend-list-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-cover { 
+                height: 160px; 
+            }
+
+            .profile-pic-static { 
+                width: 100px; 
+                height: 100px; 
+                bottom: -50px; 
+            }
+
+            .profile-main { 
+                padding: 55px 15px 25px 15px; 
+                margin-top: 80px; 
+            }
+
+            .profile-name {
+                font-size: 1.8rem;
+            }
+
+            .profile-username {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../pages/about.html">About</a></li>
+            <li><a href="../pages/about.html#contact">Contact</a></li>
+            <li><a href="profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+    </nav>
+    <div class="profile-cover" id="profileCover" style="background: linear-gradient(90deg, #5f72bd 0%, #9b23ea 100%); position: relative;">
+        <div class="profile-pic-static" id="profilePicStatic"></div>
+    </div>
+    <div class="profile-main">
+        <div class="profile-header-row">
+            <div class="profile-name" id="profileName"></div>
+            <div class="profile-username" id="profileUsername"></div>
+            <div class="profile-details" id="profileDetails">
+                <span id="profileEmail"></span>
+                <span id="profilePhone"></span>
+                <span id="profileSchool"></span>
+                <span id="profileCollege"></span>
+                <span id="profileDob"></span>
+                <span id="profileMarital"></span>
+                <span id="profileSex"></span>
+                <span id="profileLanguages"></span>
+                <span id="profileNationality"></span>
+                <span id="profileHobbies"></span>
+            </div>
+            <div id="profileActions"></div>
+        </div>
+    </div>
+    <div class="modal" id="imgModal">
+        <div class="modal-content">
+            <img id="modalImg" src="" alt="Full View">
+            <button class="close-modal-btn" id="closeModalBtn">Close</button>
+        </div>
+    </div>
+    <script>
+    console.log('Script started loading...');
+    
+    // Check login status and set demo data if needed
+    function ensureLoginData() {
+        if (!localStorage.getItem('isLoggedIn')) {
+            console.log('No login data found, setting demo login...');
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('demoUser', 'demoCurrentUser');
+            localStorage.setItem('loginTime', new Date().toISOString());
+            
+            // Set some demo friends data
+            localStorage.setItem('friends_demoCurrentUser', JSON.stringify(['Devika2405']));
+            localStorage.setItem('friends_Devika2405', JSON.stringify(['demoCurrentUser', 'Prarthna2405']));
+            localStorage.setItem('friends_Prarthna2405', JSON.stringify(['Devika2405']));
+        }
+        
+        // Ensure sample user data exists in allUsersData
+        let allUsers = JSON.parse(localStorage.getItem('allUsersData')) || [];
+        
+        // Check if sample users exist, if not add them
+        const sampleUsers = [
+            {
+                username: 'Devika2405',
+                firstName: 'Devika',
+                lastName: 'Sharma',
+                email: 'devika.sharma@example.com',
+                phone: '+91-9876543210',
+                school: 'Delhi Public School',
+                college: 'University of Delhi',
+                dob: '1999-05-24',
+                marital: 'Single',
+                sex: 'Female',
+                languages: 'Hindi, English, French',
+                nationality: 'Indian',
+                hobbies: 'Reading, Dancing, Photography'
+            },
+            {
+                username: 'Prarthna2405',
+                firstName: 'Prarthna',
+                lastName: 'Gupta',
+                email: 'prarthna.gupta@example.com',
+                phone: '+91-9876543211',
+                school: 'St. Mary\'s School',
+                college: 'Jamia Millia Islamia',
+                dob: '2000-03-15',
+                marital: 'Single',
+                sex: 'Female',
+                languages: 'Hindi, English, Spanish',
+                nationality: 'Indian',
+                hobbies: 'Painting, Music, Cooking'
+            },
+            {
+                username: 'demoCurrentUser',
+                firstName: 'Demo',
+                lastName: 'User',
+                email: 'demo.user@example.com',
+                phone: '+91-9876543212',
+                school: 'Demo School',
+                college: 'Demo College',
+                dob: '1998-01-01',
+                marital: 'Single',
+                sex: 'Other',
+                languages: 'English, Hindi',
+                nationality: 'Indian',
+                hobbies: 'Coding, Gaming, Reading'
+            }
+        ];
+        
+        // Add missing users to allUsersData
+        sampleUsers.forEach(sampleUser => {
+            const existingUser = allUsers.find(u => u.username === sampleUser.username);
+            if (!existingUser) {
+                console.log('Adding sample user to allUsersData:', sampleUser.username);
+                allUsers.push(sampleUser);
+            }
+        });
+        
+        // Save updated allUsersData
+        localStorage.setItem('allUsersData', JSON.stringify(allUsers));
+        console.log('✅ Sample user data ensured in localStorage');
+    }
+    
+    // Get username from query param
+    function getQueryParam(name) {
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const value = urlParams.get(name);
+            console.log('URL search params:', window.location.search);
+            console.log('Looking for param:', name, 'Found:', value);
+            return value;
+        } catch (error) {
+            console.error('Error parsing URL params:', error);
+            return null;
+        }
+    }
+
+    // Ensure login data exists
+    ensureLoginData();
+
+    // Get user from URL with better debugging
+    const viewUser = getQueryParam('user');
+    console.log('Full URL:', window.location.href);
+    console.log('Search params:', window.location.search);
+    
+    console.log('Page loaded. User parameter:', viewUser);
+    console.log('Login status:', localStorage.getItem('isLoggedIn'));
+    
+    // Set loading message immediately
+    window.addEventListener('load', function() {
+        console.log('Window loaded, starting profile load...');
+        console.log('Raw viewUser value:', JSON.stringify(viewUser));
+        
+        // Check for invalid user values
+        if (!viewUser || viewUser === 'null' || viewUser === 'undefined' || viewUser.trim() === '') {
+            console.error('Invalid user parameter in URL. viewUser:', viewUser);
+            document.getElementById('profileName').textContent = 'Invalid user parameter';
+            
+            // Show helpful message and demo links
+            document.getElementById('profileUsername').innerHTML = `
+                <div style="margin-top: 20px; text-align: center;">
+                    <p style="color: #dc2626; margin-bottom: 15px;">
+                        ⚠️ The URL contains an invalid user parameter: "${viewUser}"
+                    </p>
+                    <p style="margin-bottom: 15px;">This usually happens when:</p>
+                    <ul style="text-align: left; display: inline-block; color: #666;">
+                        <li>A link was created with undefined/null username</li>
+                        <li>JavaScript variable was not set properly</li>
+                        <li>Coming from a broken friend list link</li>
+                    </ul>
+                    <p style="margin: 15px 0;"><strong>For testing, try these working links:</strong></p>
+                    <a href="view-friend-profile.html?user=Devika2405" style="color: #667eea; margin: 10px; display: inline-block; padding: 8px 16px; background: #f0f4ff; border-radius: 5px; text-decoration: none;">👤 View Devika2405</a>
+                    <a href="view-friend-profile.html?user=Prarthna2405" style="color: #667eea; margin: 10px; display: inline-block; padding: 8px 16px; background: #f0f4ff; border-radius: 5px; text-decoration: none;">👤 View Prarthna2405</a>
+                </div>
+            `;
+        } else {
+            console.log('Valid user found, starting to load profile for:', viewUser);
+            document.getElementById('profileName').textContent = 'Loading...';
+            loadFriendProfile(viewUser);
+        }
+    });
+    // Function to load friend profile from backend API
+    async function loadFriendProfile(username) {
+        console.log('=== Starting loadFriendProfile for:', username, '===');
+        
+        try {
+            const apiUrl = `http://localhost:5000/api/users/${username}`;
+            console.log('Making fetch request to:', apiUrl);
+            
+            // Fetch user data from backend
+            const response = await fetch(apiUrl);
+            console.log('Response received. Status:', response.status, 'OK:', response.ok);
+            
+            if (!response.ok) {
+                throw new Error(`Failed to fetch user: ${response.status} ${response.statusText}`);
+            }
+            
+            const user = await response.json();
+            console.log('User data parsed successfully:', user);
+            
+            if (user && user.username) {
+                console.log('User is valid, updating display...');
+                
+                // Update profile display
+                updateProfileDisplay(user);
+                
+                // Try to load images from backend
+                await loadUserImages(user);
+                
+                // Setup action buttons
+                setupActionButtons(user);
+                
+                // Display friends list
+                displayFriendsList(user);
+                
+                console.log('✅ Friend profile loaded successfully for:', user.username);
+            } else {
+                console.error('Invalid user data received:', user);
+                document.getElementById('profileName').textContent = 'User not found.';
+            }
+            
+        } catch (error) {
+            console.error('Error loading friend profile:', error);
+            document.getElementById('profileName').textContent = 'Error loading profile: ' + error.message;
+            
+            // Fallback to localStorage if API fails
+            console.log('Trying localStorage fallback...');
+            loadFromLocalStorage(username);
+        }
+    }
+
+    // Function to update profile display with user data
+    function updateProfileDisplay(user) {
+        console.log('Updating profile display for user:', user);
+        
+        // Update name and username
+        const nameElement = document.getElementById('profileName');
+        const usernameElement = document.getElementById('profileUsername');
+        
+        if (nameElement) {
+            nameElement.textContent = user.firstName + ' ' + user.lastName;
+            console.log('Set profile name:', user.firstName + ' ' + user.lastName);
+        } else {
+            console.error('profileName element not found!');
+        }
+        
+        if (usernameElement) {
+            usernameElement.textContent = '@' + user.username;
+            console.log('Set username:', '@' + user.username);
+        } else {
+            console.error('profileUsername element not found!');
+        }
+        
+        // Helper function for safe field display
+        function safeField(label, value) {
+            return value ? (label + ': ' + value) : '';
+        }
+        
+        // Update all profile fields with error checking
+        const fields = [
+            { id: 'profileEmail', value: safeField('Email', user.email) },
+            { id: 'profilePhone', value: safeField('Phone', user.phone) },
+            { id: 'profileSchool', value: safeField('School', user.school) },
+            { id: 'profileCollege', value: safeField('College', user.college) },
+            { id: 'profileDob', value: safeField('Date of Birth', user.dob) },
+            { id: 'profileMarital', value: safeField('Marital Status', user.marital) },
+            { id: 'profileSex', value: safeField('Sex', user.sex) },
+            { id: 'profileLanguages', value: safeField('Languages', user.languages) },
+            { id: 'profileNationality', value: safeField('Nationality', user.nationality) },
+            { id: 'profileHobbies', value: safeField('Hobbies', user.hobbies) }
+        ];
+        
+        fields.forEach(field => {
+            const element = document.getElementById(field.id);
+            if (element) {
+                element.textContent = field.value;
+                console.log(`Set ${field.id}:`, field.value);
+            } else {
+                console.error(`Element ${field.id} not found!`);
+            }
+        });
+    }
+
+    // Function to load user images from backend or fallback sources
+    async function loadUserImages(user) {
+        console.log('Loading images for user:', user);
+        
+        try {
+            const profilePicElement = document.getElementById('profilePicStatic');
+            const coverElement = document.getElementById('profileCover');
+            
+            if (!profilePicElement) {
+                console.error('profilePicStatic element not found!');
+                return;
+            }
+            
+            if (!coverElement) {
+                console.error('profileCover element not found!');
+                return;
+            }
+            
+            // First try to use images directly from user object (API response)
+            if (user.profilePic && user.profilePic.startsWith('http')) {
+                console.log('Using profile pic from user data:', user.profilePic);
+                profilePicElement.style.backgroundImage = `url('${user.profilePic}')`;
+                profilePicElement.style.backgroundSize = 'cover';
+                profilePicElement.style.backgroundPosition = 'center';
+            } else {
+                // Fallback to avatar generator
+                const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.firstName + ' ' + user.lastName)}&background=5f72bd&color=fff&size=140`;
+                console.log('Using avatar fallback:', avatarUrl);
+                profilePicElement.style.backgroundImage = `url('${avatarUrl}')`;
+                profilePicElement.style.backgroundSize = 'cover';
+                profilePicElement.style.backgroundPosition = 'center';
+            }
+            
+            if (user.coverPic && user.coverPic.startsWith('http')) {
+                console.log('Using cover pic from user data:', user.coverPic);
+                coverElement.style.background = `url('${user.coverPic}') center/cover no-repeat`;
+            } else {
+                console.log('No cover pic, keeping default gradient');
+            }
+            
+            // Also try to get images from backend API as backup
+            try {
+                const imageResponse = await fetch(`http://localhost:5000/api/images/${user.id}`);
+                
+                if (imageResponse.ok) {
+                    const imageData = await imageResponse.json();
+                    console.log('Image data from API:', imageData);
+                    
+                    // Use profile picture from API if user object doesn't have it
+                    if (!user.profilePic && imageData.images && imageData.images.profilePic) {
+                        console.log('Using profile pic from images API:', imageData.images.profilePic);
+                        profilePicElement.style.backgroundImage = `url('${imageData.images.profilePic}')`;
+                    }
+                    
+                    // Use cover image from API if user object doesn't have it
+                    if (!user.coverPic && imageData.images && imageData.images.coverPic) {
+                        console.log('Using cover pic from images API:', imageData.images.coverPic);
+                        coverElement.style.background = `url('${imageData.images.coverPic}') center/cover no-repeat`;
+                    }
+                } else {
+                    console.log('Images API response not ok:', imageResponse.status);
+                }
+            } catch (apiError) {
+                console.log('Images API request failed:', apiError.message);
+            }
+            
+        } catch (error) {
+            console.error('Error loading images:', error);
+            useImageFallbacks(user);
+        }
+    }
+
+    // Function to use image fallbacks
+    function useImageFallbacks(user) {
+        // Try localStorage first
+        const profilePicData = localStorage.getItem('profilePic_' + user.username);
+        if (profilePicData && profilePicData.startsWith('http')) {
+            document.getElementById('profilePicStatic').style.backgroundImage = `url('${profilePicData}')`;
+        } else {
+            // Use avatar generator
+            document.getElementById('profilePicStatic').style.backgroundImage = `url('https://ui-avatars.com/api/?name=${encodeURIComponent(user.firstName + ' ' + user.lastName)}&background=5f72bd&color=fff&size=140')`;
+        }
+        
+        const coverImgData = localStorage.getItem('coverImg_' + user.username);
+        if (coverImgData && coverImgData.startsWith('http')) {
+            document.getElementById('profileCover').style.background = `url('${coverImgData}') center/cover no-repeat`;
+        }
+    }
+
+    // Function to setup action buttons
+    function setupActionButtons(user) {
+        const actionsDiv = document.getElementById('profileActions');
+        const currentUser = localStorage.getItem('demoUser');
+        let myFriends = JSON.parse(localStorage.getItem('friends_' + currentUser)) || [];
+        let requests = JSON.parse(localStorage.getItem('friendRequests_' + user.username)) || [];
+        let alreadyFriends = myFriends.includes(user.username);
+        let sendRequestBtn = '';
+        
+        if (!alreadyFriends && user.username !== currentUser) {
+            if (requests.includes(currentUser)) {
+                sendRequestBtn = `<button class="profile-action-btn" disabled style="margin-left:8px;">Request Sent!</button>`;
+            } else {
+                sendRequestBtn = `<button class="profile-action-btn" id="sendFriendRequestBtn" style="margin-left:8px;">Send Friend Request</button>`;
+            }
+        }
+        
+        actionsDiv.innerHTML = `
+            <button class="profile-action-btn" onclick="window.location.href='messages.html?user=${user.username}'">💬 Message</button>
+            <button class="profile-action-btn remove-btn" id="removeFriendBtn">🚫 Remove Friend</button>
+            <button class="profile-action-btn view-btn" id="viewProfilePicBtn">👁️ View Photo</button>
+            <button class="profile-action-btn view-btn" id="viewCoverBtn">🖼️ View Cover</button>
+            ${sendRequestBtn}
+        `;
+        
+        // Setup button event listeners
+        setupButtonEvents(user, currentUser);
+    }
+
+    // Function to setup button event listeners
+    function setupButtonEvents(user, currentUser) {
+        // Modal logic for viewing images (must be set after buttons are in DOM)
+        setTimeout(() => {
+            const imgModal = document.getElementById('imgModal');
+            const modalImg = document.getElementById('modalImg');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const viewProfilePicBtn = document.getElementById('viewProfilePicBtn');
+            const viewCoverBtn = document.getElementById('viewCoverBtn');
+            const removeFriendBtn = document.getElementById('removeFriendBtn');
+            
+            // Add event listener for Send Friend Request
+            const sendBtn = document.getElementById('sendFriendRequestBtn');
+            if (sendBtn) {
+                sendBtn.onclick = function() {
+                    let requests = JSON.parse(localStorage.getItem('friendRequests_' + user.username)) || [];
+                    if (!requests.includes(currentUser)) {
+                        requests.push(currentUser);
+                        localStorage.setItem('friendRequests_' + user.username, JSON.stringify(requests));
+                        sendBtn.textContent = 'Request Sent!';
+                        sendBtn.disabled = true;
+                        console.log('Friend request sent to:', user.username);
+                    }
+                };
+            }
+            
+            // Rest of the existing button logic...
+            if (viewProfilePicBtn) {
+                viewProfilePicBtn.onclick = function() {
+                    const profilePic = document.getElementById('profilePicStatic');
+                    const bgImage = profilePic.style.backgroundImage;
+                    if (bgImage) {
+                        const imageUrl = bgImage.slice(5, -2); // Remove 'url("' and '")'
+                        modalImg.src = imageUrl;
+                        imgModal.style.display = 'flex';
+                    }
+                };
+            }
+            
+            if (viewCoverBtn) {
+                viewCoverBtn.onclick = function() {
+                    const coverDiv = document.getElementById('profileCover');
+                    const bgImage = coverDiv.style.background;
+                    if (bgImage && bgImage.includes('url(')) {
+                        const urlMatch = bgImage.match(/url\(['"]?([^'")]*)/);
+                        if (urlMatch) {
+                            modalImg.src = urlMatch[1];
+                            imgModal.style.display = 'flex';
+                        }
+                    }
+                };
+            }
+            
+            if (closeModalBtn) {
+                closeModalBtn.onclick = function() {
+                    imgModal.style.display = 'none';
+                };
+            }
+            
+            if (removeFriendBtn) {
+                removeFriendBtn.onclick = function() {
+                    if (confirm('Are you sure you want to remove this friend?')) {
+                        let myFriends = JSON.parse(localStorage.getItem('friends_' + currentUser)) || [];
+                        myFriends = myFriends.filter(friend => friend !== user.username);
+                        localStorage.setItem('friends_' + currentUser, JSON.stringify(myFriends));
+                        
+                        let theirFriends = JSON.parse(localStorage.getItem('friends_' + user.username)) || [];
+                        theirFriends = theirFriends.filter(friend => friend !== currentUser);
+                        localStorage.setItem('friends_' + user.username, JSON.stringify(theirFriends));
+                        
+                        alert('Friend removed successfully!');
+                        window.location.href = 'friend-list.html';
+                    }
+                };
+            }
+        }, 100);
+    }
+
+    // Fallback function to load from localStorage
+    function loadFromLocalStorage(username) {
+        let users = JSON.parse(localStorage.getItem('allUsersData')) || [];
+        const user = users.find(u => u.username === username);
+        
+        if (user) {
+            console.log('Loaded user from localStorage:', user);
+            updateProfileDisplay(user);
+            useImageFallbacks(user);
+            setupActionButtons(user);
+            displayFriendsList(user);
+        } else {
+            document.getElementById('profileName').textContent = 'User not found in local data.';
+            console.error('User not found in localStorage:', username);
+        }
+    }
+
+    // Function to display friends list
+    function displayFriendsList(user) {
+        console.log('Displaying friends list for user:', user.username);
+        
+        // Show friend count and friend names for this user's friend list
+        const friendListKey = 'friends_' + user.username;
+        let friendList = JSON.parse(localStorage.getItem(friendListKey)) || [];
+        const friendCount = friendList.length;
+        
+        console.log('Friend list for', user.username, ':', friendList);
+        
+        // Display count and names (as attractive friend cards, with See More if >3)
+        let showCount = 3;
+        let safeShowCount = Math.max(0, Math.min(showCount, friendList.length));
+        let friendListHtml = `<div class="friend-list-section" style="margin:24px 0 0 0;">
+            <div style="font-size:1.18rem;font-weight:600;color:#5f72bd;margin-bottom:8px;">Friends (${friendCount})</div>`;
+        
+        if (friendCount > 0) {
+            friendListHtml += '<div class="friend-list-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;">';
+            friendList.slice(0, safeShowCount).forEach(friendName => {
+                // Ensure friendName is valid
+                if (!friendName || friendName === 'null' || friendName === 'undefined') {
+                    console.warn('Invalid friend name detected:', friendName);
+                    return;
+                }
+                
+                let friendImg = localStorage.getItem('profilePic_' + friendName);
+                let imgUrl = friendImg ? friendImg : `https://ui-avatars.com/api/?name=${encodeURIComponent(friendName)}&background=5f72bd&color=fff&size=80`;
+                
+                // Check if current user is already friends with this friend
+                const currentUser = localStorage.getItem('demoUser');
+                let myFriends = JSON.parse(localStorage.getItem('friends_' + currentUser)) || [];
+                let requests = JSON.parse(localStorage.getItem('friendRequests_' + friendName)) || [];
+                let alreadyFriends = myFriends.includes(friendName);
+                
+                // Create the profile link with proper encoding
+                const profileLink = `view-friend-profile.html?user=${encodeURIComponent(friendName)}`;
+                console.log('Creating friend link for', friendName, ':', profileLink);
+                
+                friendListHtml += `
+                    <div class="friend-card-mini" style="background:#f7faff;border-radius:12px;box-shadow:0 2px 8px rgba(95,114,189,0.07);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                        <img src="${imgUrl}" alt="${friendName}" style="width:48px;height:48px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(95,114,189,0.10);object-fit:cover;">
+                        <a href="${profileLink}" style="color:#5f72bd;font-weight:600;font-size:1.05rem;text-decoration:none;">${friendName}</a>
+                        ${!alreadyFriends && friendName !== currentUser ?
+                            (requests.includes(currentUser)
+                                ? `<button class='send-friend-btn' data-username='${friendName}' disabled style='margin-top:6px;'>Request Sent!</button>`
+                                : `<button class='send-friend-btn' data-username='${friendName}' style='margin-top:6px;'>Send Friend Request</button>`)
+                            : ''}
+                    </div>
+                `;
+            });
+            friendListHtml += '</div>';
+            
+            if (friendCount > safeShowCount) {
+                friendListHtml += `<div style="text-align:center;margin-top:14px;"><button id="seeMoreFriendsBtn" style="background:linear-gradient(90deg,#5f72bd 0%,#9b23ea 100%);color:#fff;border:none;border-radius:24px;padding:8px 32px;font-size:1.08rem;font-weight:600;cursor:pointer;">See More</button></div>`;
+            }
+        } else {
+            friendListHtml += '<div style="color:#888;">No friends yet.</div>';
+        }
+        
+        friendListHtml += '</div>';
+        document.getElementById('profileDetails').insertAdjacentHTML('afterend', friendListHtml);
+        
+        console.log('Friends list HTML created and inserted');
+        
+        // See More button logic
+        setTimeout(() => {
+            const seeMoreBtn = document.getElementById('seeMoreFriendsBtn');
+            if (seeMoreBtn) {
+                seeMoreBtn.onclick = function() {
+                    window.location.href = `friend-list.html?user=${encodeURIComponent(user.username)}`;
+                };
+            }
+        }, 0);
+        
+        // Add event listeners for send-friend-btn
+        setTimeout(() => {
+            document.querySelectorAll('.send-friend-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const toUser = btn.getAttribute('data-username');
+                    const currentUser = localStorage.getItem('demoUser');
+                    
+                    if (!toUser || toUser === 'null' || toUser === 'undefined') {
+                        alert('Invalid user for friend request.');
+                        return;
+                    }
+                    
+                    if (toUser === currentUser) {
+                        alert('You cannot send a friend request to yourself.');
+                        return;
+                    }
+                    
+                    let requests = JSON.parse(localStorage.getItem('friendRequests_' + toUser)) || [];
+                    if (!requests.includes(currentUser)) {
+                        requests.push(currentUser);
+                        localStorage.setItem('friendRequests_' + toUser, JSON.stringify(requests));
+                        btn.textContent = 'Request Sent!';
+                        btn.disabled = true;
+                        console.log('Friend request sent to:', toUser);
+                    }
+                });
+            });
+        }, 0);
+    }
+    </script>
+</body>
+</html>

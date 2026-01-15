@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | 24/7 Message Hut</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>/* Modern Background for Contact Page */
+.contact-page-bg {
+    min-height: 100vh;
+    width: 100vw;
+    background: url('../Profile pictures/contact.jpg') center center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+.contact-section {
+    background: rgba(255,255,255,0.85);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px 0 rgba(95, 114, 189, 0.18), 0 1.5px 0 #9b23ea;
+    padding: 40px 38px 32px 38px;
+    color: #2d3748;
+    font-size: 1.13rem;
+    line-height: 1.8;
+    border-left: 8px solid #9b23ea;
+    border-right: 8px solid #5f72bd;
+    max-width: 520px;
+    margin: 60px auto 0 auto;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s, background 0.3s;
+}
+.contact-section::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, #f6d36555 0%, transparent 80%);
+    z-index: 0;
+}
+.contact-section::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, #5f72bd33 0%, transparent 80%);
+    z-index: 0;
+}
+.contact-section h3 {
+    color: #5f72bd;
+    font-size: 1.45rem;
+    margin-top: 0;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+.contact-section ul {
+    margin: 16px 0 16px 18px;
+    padding: 0;
+    color: #333;
+    position: relative;
+    z-index: 1;
+}
+.contact-section li {
+    margin-bottom: 10px;
+    font-size: 1.08rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.contact-section li:before {
+    content: '\260E';
+    color: #9b23ea;
+    font-size: 1.1em;
+    margin-right: 8px;
+    display: inline-block;
+    vertical-align: middle;
+}
+.contact-section li a {
+    color: #5f72bd;
+    text-decoration: underline;
+    font-weight: 500;
+}
+@media (max-width: 700px) {
+    .contact-section {
+        max-width: 98vw;
+        padding: 18px 5vw;
+    }
+}
+/* Theme support */
+body.theme-dark {
+    background: #181a1b !important;
+    color: #f7faff !important;
+}
+body.theme-dark .contact-page-bg,
+body.theme-dark .contact-section {
+    background: #23272a !important;
+    color: #f7faff !important;
+}
+body.theme-dark .main-heading {
+    color: #fff !important;
+    background: linear-gradient(90deg, #23272a 0%, #5f72bd 100%) !important;
+    border-left: 10px solid #9b23ea !important;
+}
+body.theme-dark .navbar {
+    background: #23272a !important;
+}
+body.theme-dark .navbar a {
+    color: #f7faff !important;
+}
+body.theme-dark .navbar a.active {
+    color: #9b23ea !important;
+}</style>
+</head>
+<body class="contact-page-bg">
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            <li><a href="../user/profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+    </nav>
+    <h2 class="main-heading">Contact Us</h2>
+    <section class="contact-section">
+        <h3>Contact Information</h3>
+        <ul>
+            <li>Email: <a href="mailto:support@247messagehut.com">priyankasharmaddn1709@gmail.com</a></li>
+            <li>Phone: +91-7500379873</li>
+            <li>Address: DEHRADUN</li>
+        </ul>
+        <h3>Support Hours</h3>
+        <ul>
+            <li>Monday - Friday: 9:00 AM to 6:00 PM</li>
+            <li>Saturday: 10:00 AM to 2:00 PM</li>
+            <li>Sunday: Closed</li>
+        </ul>
+    </section>
+    <script>
+    // My Profile navigation login check
+    document.getElementById('myProfileNav').addEventListener('click', function(e) {
+        if (!localStorage.getItem('isLoggedIn')) {
+            e.preventDefault();
+            window.location.href = '../index.html';
+        }
+    });
+    // --- Theme Logic ---
+    function setTheme(theme) {
+        document.body.classList.remove('theme-light', 'theme-dark');
+        if (theme === 'dark' || theme === 'light') {
+            document.body.classList.add('theme-' + theme);
+            localStorage.setItem('profileTheme', theme);
+        }
+    }
+    // On page load, apply saved theme after DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedTheme = localStorage.getItem('profileTheme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+            setTheme(savedTheme);
+        } else {
+            setTheme('light');
+        }
+    });
+    </script>
+</body>
+</html>

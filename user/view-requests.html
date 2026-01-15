@@ -1,0 +1,33 @@
+<!-- View Message Requests | 24/7 Message Hut -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Message Requests | 24/7 Message Hut</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/about.html">About</a></li>
+            <li><a href="../pages/about.html#contact">Contact</a></li>
+            <li><a href="profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+    </nav>
+    <h2 class="main-heading">View Message Requests</h2>
+    <div class="login-container">
+        <p style="color:#888;">Message requests feature has been disabled.</p>
+    </div>
+    <script>
+    // My Profile navigation login check
+    document.getElementById('myProfileNav').addEventListener('click', function(e) {
+        if (!localStorage.getItem('isLoggedIn')) {
+            e.preventDefault();
+            window.location.href = '../index.html';
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!-- Create Account | 24/7 Message Hut -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | 24/7 Message Hut</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>/* --- Professional Registration Page Enhancements --- */
+.create-account-container {
+    max-width: 500px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(95, 114, 189, 0.13);
+    padding: 40px 32px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: contentFadeIn 0.8s ease-out;
+}
+
+#createAccountForm label {
+    font-weight: 600;
+    color: #5f72bd;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+#createAccountForm .account-input {
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1.08rem;
+    background: #f8fafc;
+    margin-bottom: 18px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+#createAccountForm .account-input:focus {
+    border: 2px solid #5f72bd;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(95, 114, 189, 0.10);
+    outline: none;
+}
+
+#createAccountForm button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #5f72bd 0%, #9b23ea 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 16px rgba(95, 114, 189, 0.10);
+    transition: background 0.2s, transform 0.1s;
+}
+#createAccountForm button[type="submit"]:hover {
+    background: linear-gradient(90deg, #9b23ea 0%, #5f72bd 100%);
+    transform: translateY(-2px);
+}
+
+#createAccountMessage {
+    margin-top: 18px;
+    font-size: 1.08rem;
+    text-align: center;
+    min-height: 24px;
+    font-weight: 500;
+}
+
+.required-star {
+    color: #e53935;
+    font-size: 1.1em;
+    margin-left: 2px;
+    vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+    .create-account-container {
+        padding: 18px 5vw;
+        max-width: 98vw;
+    }
+    #createAccountForm button[type="submit"] {
+        padding: 13px;
+        font-size: 1rem;
+    }
+}
+/* --- End Professional Registration Page Enhancements --- */</style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/about.html">About</a></li>
+            <li><a href="../pages/contact.html">Contact</a></li>
+            <li><a href="../user/profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+    </nav>
+    <h2 class="main-heading">Create Account</h2>
+    <div class="login-container">
+        <form id="createAccountForm">
+            <label for="firstName">First Name <span class="required-star">*</span></label>
+            <input type="text" id="firstName" placeholder="First Name" required class="account-input">
+            <label for="lastName">Last Name <span class="required-star">*</span></label>
+            <input type="text" id="lastName" placeholder="Last Name" required class="account-input">
+            <label for="email">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="email" placeholder="Email Address" required class="account-input">
+            <label for="phone">Phone Number <span class="required-star">*</span></label>
+            <input type="tel" id="phone" placeholder="Phone Number" required pattern="[0-9]{10,15}" class="account-input">
+            <label for="newUsername">New Username <span class="required-star">*</span></label>
+            <input type="text" id="newUsername" placeholder="New Username" required class="account-input">
+            <label for="newPassword">New Password <span class="required-star">*</span></label>
+            <input type="password" id="newPassword" placeholder="New Password" required class="account-input">
+            <label for="confirmPassword">Confirm Password <span class="required-star">*</span></label>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required class="account-input">
+            <button type="submit">Create Account</button>
+            <p id="createAccountMessage"></p>
+        </form>
+    </div>
+    <script src="../script.js"></script>
+    <script>
+    // My Profile navigation login check
+    document.getElementById('myProfileNav').addEventListener('click', function(e) {
+        if (!localStorage.getItem('isLoggedIn')) {
+            e.preventDefault();
+            window.location.href = '../index.html';
+        }
+    });
+    document.getElementById('createAccountForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const username = document.getElementById('newUsername').value;
+        const password = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const message = document.getElementById('createAccountMessage');
+
+        if (password !== confirmPassword) {
+            message.textContent = 'Passwords do not match!';
+            message.style.color = 'red';
+            return;
+        }
+
+        try {
+            const res = await fetch('http://localhost:5000/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password, firstName, lastName, phone })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                message.textContent = 'Account created! Redirecting to login page...';
+                message.style.color = 'green';
+                setTimeout(() => {
+                    window.location.href = '../index.html';
+                }, 1500);
+            } else {
+                message.textContent = data.msg || 'Registration failed.';
+                message.style.color = 'red';
+            }
+        } catch (err) {
+            message.textContent = 'Server error. Please try again later.';
+            message.style.color = 'red';
+        }
+    });
+    </script>
+</body>
+</html>

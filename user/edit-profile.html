@@ -1,0 +1,495 @@
+<!-- Edit Profile | 24/7 Message Hut -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | 24/7 Message Hut</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Enhanced Edit Profile Styling */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-heading {
+            text-align: center;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .login-container {
+            max-width: 950px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 3.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        #editProfileForm {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem 2.5rem;
+            align-items: start;
+        }
+
+        /* Full width items */
+        #editProfileForm .section-title,
+        #editProfileForm label[for="editEmail"],
+        #editProfileForm #editEmail,
+        #editProfileForm label[for="editLanguages"],
+        #editProfileForm #editLanguages,
+        #editProfileForm label[for="editHobbies"],
+        #editProfileForm #editHobbies,
+        #editProfileForm button,
+        #editProfileMessage {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .required-star {
+            color: #e53935;
+            font-weight: bold;
+            margin-left: 3px;
+        }
+
+        .account-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            margin-bottom: 0.5rem;
+        }
+
+        .account-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .account-input:hover {
+            border-color: #c7d2fe;
+        }
+
+        select.account-input {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+            appearance: none;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 36px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            justify-self: center;
+            min-width: 200px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        #editProfileMessage {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #10b981;
+            margin-top: 1.5rem;
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #editProfileMessage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        #editProfileMessage.success-message::before {
+            left: 100%;
+        }
+
+        /* Form sections for better organization */
+        .form-section {
+            grid-column: 1 / -1;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2rem 0 1.5rem 0;
+            padding: 0.8rem 0 1rem 0;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* First section title should have less top margin */
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            #editProfileForm {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .login-container {
+                margin: 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .main-heading {
+                font-size: 2rem;
+                margin: 1rem 0;
+            }
+        }
+
+        /* Loading state */
+        .form-loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Success animation */
+        .success-message {
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Enhanced navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar ul li a {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../pages/about.html">About</a></li>
+            <li><a href="../pages/about.html#contact">Contact</a></li>
+            <li><a href="profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+    </nav>
+    <h2 class="main-heading">✨ Edit Your Profile</h2>
+    <div class="login-container">
+        <form id="editProfileForm">
+            <!-- Personal Information Section -->
+            <div class="section-title">👤 Personal Information</div>
+            
+            <label for="editFirstName">First Name <span class="required-star">*</span></label>
+            <input type="text" id="editFirstName" required class="account-input" placeholder="Enter your first name">
+            
+            <label for="editLastName">Last Name <span class="required-star">*</span></label>
+            <input type="text" id="editLastName" required class="account-input" placeholder="Enter your last name">
+            
+            <label for="editEmail">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="editEmail" required class="account-input" placeholder="Enter your email address">
+            
+            <label for="editPhone">Phone Number <span class="required-star">*</span></label>
+            <input type="tel" id="editPhone" required pattern="[0-9]{10,15}" class="account-input" placeholder="Enter your phone number">
+            
+            <label for="editDob">Date of Birth</label>
+            <input type="date" id="editDob" class="account-input">
+            
+            <label for="editSex">Gender</label>
+            <select id="editSex" class="account-input">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+
+            <!-- Educational & Professional Section -->
+            <div class="section-title">🎓 Education & Career</div>
+            
+            <label for="editSchool">School</label>
+            <input type="text" id="editSchool" class="account-input" placeholder="Enter your school name">
+            
+            <label for="editCollege">College/University</label>
+            <input type="text" id="editCollege" class="account-input" placeholder="Enter your college/university name">
+
+            <!-- Personal Details Section -->
+            <div class="section-title">🌍 Personal Details</div>
+            
+            <label for="editMarital">Marital Status</label>
+            <select id="editMarital" class="account-input">
+                <option value="">Select Status</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widowed">Widowed</option>
+            </select>
+            
+            <label for="editNationality">Nationality</label>
+            <input type="text" id="editNationality" class="account-input" placeholder="Enter your nationality">
+            
+            <label for="editLanguages">Languages Known</label>
+            <input type="text" id="editLanguages" class="account-input" placeholder="e.g. English, Hindi, French, Spanish">
+            
+            <label for="editHobbies">Hobbies & Interests</label>
+            <input type="text" id="editHobbies" class="account-input" placeholder="e.g. Reading, Music, Sports, Traveling">
+            
+            <button type="submit">💾 Save Changes</button>
+            <p id="editProfileMessage"></p>
+        </form>
+    </div>
+    <script>
+    // Redirect if not logged in
+    if (!localStorage.getItem('isLoggedIn')) {
+        window.location.href = '../index.html';
+    }
+
+    // Fill form with current values
+    document.getElementById('editFirstName').value = localStorage.getItem('demoFirstName') || '';
+    document.getElementById('editLastName').value = localStorage.getItem('demoLastName') || '';
+    document.getElementById('editEmail').value = localStorage.getItem('demoEmail') || '';
+    document.getElementById('editPhone').value = localStorage.getItem('demoPhone') || '';
+    document.getElementById('editSchool').value = localStorage.getItem('demoSchool') || '';
+    document.getElementById('editCollege').value = localStorage.getItem('demoCollege') || '';
+    document.getElementById('editDob').value = localStorage.getItem('demoDob') || '';
+    document.getElementById('editMarital').value = localStorage.getItem('demoMarital') || '';
+    document.getElementById('editSex').value = localStorage.getItem('demoSex') || '';
+    document.getElementById('editLanguages').value = localStorage.getItem('demoLanguages') || '';
+    document.getElementById('editNationality').value = localStorage.getItem('demoNationality') || '';
+    document.getElementById('editHobbies').value = localStorage.getItem('demoHobbies') || '';
+
+    // Enhanced form submission with backend API integration
+    document.getElementById('editProfileForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // Add loading state
+        const form = this;
+        const submitButton = form.querySelector('button[type="submit"]');
+        const messageElement = document.getElementById('editProfileMessage');
+        
+        // Show loading state
+        form.classList.add('form-loading');
+        submitButton.innerHTML = '⏳ Saving Changes...';
+        submitButton.disabled = true;
+        
+        const currentUser = localStorage.getItem('demoUser');
+        
+        // Prepare profile data
+        const profileData = {
+            firstName: document.getElementById('editFirstName').value,
+            lastName: document.getElementById('editLastName').value,
+            email: document.getElementById('editEmail').value,
+            phone: document.getElementById('editPhone').value,
+            school: document.getElementById('editSchool').value,
+            college: document.getElementById('editCollege').value,
+            dob: document.getElementById('editDob').value,
+            marital: document.getElementById('editMarital').value,
+            sex: document.getElementById('editSex').value,
+            languages: document.getElementById('editLanguages').value,
+            nationality: document.getElementById('editNationality').value,
+            hobbies: document.getElementById('editHobbies').value
+        };
+        
+        try {
+            // First attempt: Update via backend API
+            const response = await fetch(`http://localhost:5000/api/users/${currentUser}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(profileData)
+            });
+            
+            if (response.ok) {
+                // API update successful - update localStorage
+                Object.keys(profileData).forEach(key => {
+                    localStorage.setItem(`demo${key.charAt(0).toUpperCase() + key.slice(1)}`, profileData[key]);
+                });
+                
+                // Update allUsersData
+                let users = JSON.parse(localStorage.getItem('allUsersData')) || [];
+                users = users.filter(u => u.username !== currentUser);
+                users.push({
+                    ...profileData,
+                    username: currentUser
+                });
+                localStorage.setItem('allUsersData', JSON.stringify(users));
+                
+                // Show success message
+                form.classList.remove('form-loading');
+                submitButton.innerHTML = '✅ Changes Saved!';
+                messageElement.innerHTML = '🎉 Profile updated successfully! Redirecting...';
+                messageElement.classList.add('success-message');
+                messageElement.style.display = 'block';
+                
+                // Redirect after success
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 1500);
+                
+            } else {
+                throw new Error(`API Error: ${response.status}`);
+            }
+        } catch (error) {
+            console.warn('Backend API unavailable, using localStorage fallback:', error);
+            
+            // Fallback: Update localStorage only
+            Object.keys(profileData).forEach(key => {
+                localStorage.setItem(`demo${key.charAt(0).toUpperCase() + key.slice(1)}`, profileData[key]);
+            });
+            
+            // Update allUsersData
+            let users = JSON.parse(localStorage.getItem('allUsersData')) || [];
+            users = users.filter(u => u.username !== currentUser);
+            users.push({
+                ...profileData,
+                username: currentUser
+            });
+            localStorage.setItem('allUsersData', JSON.stringify(users));
+            
+            // Show success message (fallback mode)
+            form.classList.remove('form-loading');
+            submitButton.innerHTML = '✅ Changes Saved!';
+            messageElement.innerHTML = '💾 Profile updated locally! (Backend not available)';
+            messageElement.classList.add('success-message');
+            messageElement.style.display = 'block';
+            
+            // Redirect after success
+            setTimeout(() => {
+                window.location.href = 'profile.html';
+            }, 1500);
+        }
+    });
+
+    // My Profile navigation login check
+    document.getElementById('myProfileNav').addEventListener('click', function(e) {
+        if (!localStorage.getItem('isLoggedIn')) {
+            e.preventDefault();
+            window.location.href = '../index.html';
+        }
+    });
+
+    // Add input validation feedback
+    const inputs = document.querySelectorAll('.account-input');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (this.required && !this.value.trim()) {
+                this.style.borderColor = '#ef4444';
+                this.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+            } else if (this.type === 'email' && this.value && !this.value.includes('@')) {
+                this.style.borderColor = '#ef4444';
+                this.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+            } else {
+                this.style.borderColor = '#10b981';
+                this.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.1)';
+            }
+        });
+
+        input.addEventListener('focus', function() {
+            this.style.borderColor = '#667eea';
+            this.style.boxShadow = '0 0 0 3px rgba(102, 126, 234, 0.1)';
+        });
+    });
+    </script>
+</body>
+</html>

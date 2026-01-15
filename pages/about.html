@@ -1,0 +1,122 @@
+<!-- About 24/7 Message Hut -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | 24/7 Message Hut</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%),
+                        url('../Profile pictures/aboutus.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+        /* Theme support */
+        body.theme-dark {
+            background: #181a1b !important;
+            color: #f7faff !important;
+        }
+        body.theme-dark .about-page-container,
+        body.theme-dark .about-section {
+            background: #23272a !important;
+            color: #f7faff !important;
+        }
+        body.theme-dark .main-heading {
+            color: #fff !important;
+            background: linear-gradient(90deg, #23272a 0%, #5f72bd 100%) !important;
+            border-left: 10px solid #9b23ea !important;
+        }
+        body.theme-dark .navbar {
+            background: #23272a !important;
+        }
+        body.theme-dark .navbar a {
+            color: #f7faff !important;
+        }
+        body.theme-dark .navbar a.active {
+            color: #9b23ea !important;
+        }
+    </style>
+</head>
+<body>
+<head>
+    <nav class="navbar">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../user/profile.html" id="myProfileNav">My Profile</a></li>
+        </ul>
+    </nav>
+    <h2 class="main-heading">About 24/7 Message Hut</h2>
+    <div class="about-page-container">
+        <div class="about-section">
+            <h2 style="margin-top:0;">About 24/7 Message Hut</h2>
+            <p>
+                Welcome to 24/7 Message Hut, your all-in-one platform for seamless, secure, and instant communication. Our mission is to make connecting with friends, family, and colleagues effortless and enjoyable, no matter where you are or what device you use.
+            </p>
+            <p>
+                With 24/7 Message Hut, you can send and receive messages instantly, organize group chats for collaboration or fun, and share images, videos, and files securely. Our user-friendly interface ensures that even first-time users can navigate and start conversations with ease.
+            </p>
+            <p>
+                We prioritize your privacy and security. All your conversations are protected with secure login and encrypted data, so you can chat with confidence. Personalize your experience by updating your profile picture, status, and preferences. Stay in the loop with instant notifications for new messages and friend requests.
+            </p>
+            <p>
+                Our advanced search helps you quickly find friends and past conversations, while dark mode keeps your eyes comfortable during late-night chats. Whether you’re catching up, sharing updates, or collaborating on projects, 24/7 Message Hut is designed to be your perfect messaging companion—anytime, anywhere.
+            </p>
+            <p>
+                Join us today and experience a new standard in messaging—where your connections are always just a click away.
+            </p>
+            <div class="about-features-grid">
+                <div class="feature-tile">
+                    <img src="../Profile pictures/profile pic.jpg" alt="Instant Messaging">
+                    <div class="feature-tile-title">Instant Messaging</div>
+                    <div class="feature-tile-desc">Send and receive messages instantly with friends and groups, anytime, anywhere.</div>
+                </div>
+                <div class="feature-tile">
+                    <img src="../Profile pictures/back cover.jpg" alt="Media Sharing">
+                    <div class="feature-tile-title">Media Sharing</div>
+                    <div class="feature-tile-desc">Share images, videos, and files securely and easily within your chats.</div>
+                </div>
+                <div class="feature-tile">
+                    <img src="../Profile pictures/profile pic1.jpg" alt="Group Chats">
+                    <div class="feature-tile-title">Group Chats</div>
+                    <div class="feature-tile-desc">Organize group conversations for collaboration, projects, or just fun with friends.</div>
+                </div>
+                <div class="feature-tile">
+                    <img src="../Profile pictures/Profile image.jpg" alt="Profile Customization">
+                    <div class="feature-tile-title">Profile Customization</div>
+                    <div class="feature-tile-desc">Personalize your profile with pictures, status updates, and more.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // My Profile navigation login check
+        document.getElementById('myProfileNav').addEventListener('click', function(e) {
+            if (!localStorage.getItem('isLoggedIn')) {
+                e.preventDefault();
+                window.location.href = '../index.html';
+            }
+        });
+        // --- Theme Logic ---
+        function setTheme(theme) {
+            document.body.classList.remove('theme-light', 'theme-dark');
+            if (theme === 'dark' || theme === 'light') {
+                document.body.classList.add('theme-' + theme);
+                localStorage.setItem('profileTheme', theme);
+            }
+        }
+        // On page load, apply saved theme after DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('profileTheme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                setTheme(savedTheme);
+            } else {
+                setTheme('light');
+            }
+        });
+    </script>
+</body>
+</html>
